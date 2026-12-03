@@ -9,305 +9,285 @@
   body{margin:0;background:#EFEDE7;font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#1C1B19}
   .wrap{max-width:1000px;margin:0 auto;padding:22px 18px 40px}
   h1{font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
-  .sub{font-size:13px;color:#6B6760;margin:0 0 18px}
+  .sub{font-size:13px;color:#6B6760;margin:0 0 18px;line-height:1.5}
   .card{background:#FAF9F6;border:1px solid #DAD6CC;border-radius:10px;padding:16px}
-  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
   .tab{appearance:none;border:1px solid #DAD6CC;background:#F4F2EC;color:#45423C;padding:7px 12px;border-radius:7px;font-size:13px;cursor:pointer;font-weight:500}
   .tab:hover{background:#EBE8E0}
-  .tab.on{background:#1C1B19;border-color:#1C1B19;color:#FAF9F6}
-  .tab.on.new{background:#0F6E56;border-color:#0F6E56}
+  .tab.on{background:#0F6E56;border-color:#0F6E56;color:#FAF9F6}
+  .blurb{font-size:12.5px;color:#6B6760;margin:0 0 12px;line-height:1.5}
   svg{display:block;width:100%;height:auto;background:#FFFEFB;border:1px solid #E6E2D8;border-radius:8px}
   .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
   .btn{appearance:none;border:1px solid #1C1B19;background:#1C1B19;color:#FAF9F6;padding:7px 14px;border-radius:7px;font-size:13px;cursor:pointer;min-width:74px;font-weight:500}
   input[type=range]{accent-color:#0F6E56}
-  .scrub{flex:1 1 220px;min-width:160px}
+  .scrub{flex:1 1 200px;min-width:150px}
   .fld{display:flex;align-items:center;gap:8px;font-size:12px;color:#6B6760}
   .phase{margin-top:12px;font-size:13.5px;line-height:1.5;min-height:40px}
   .phase b{color:#0F6E56}
-  .verdict{margin-top:12px;border-radius:8px;padding:11px 13px;font-size:13px;line-height:1.5}
+  .verdict{margin-top:10px;border-radius:8px;padding:11px 13px;font-size:13px;line-height:1.5}
   .bad{background:#FBEAE5;border:1px solid #E8BCAE;color:#7A2E16}
   .good{background:#E3F3EC;border:1px solid #B2D8C9;color:#0C5742}
   .num{font-variant-numeric:tabular-nums;font-weight:600}
-  .notes{margin-top:16px;font-size:13px;line-height:1.6;color:#45423C}
-  .notes h3{font-size:13px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em;color:#6B6760}
+  .notes{margin-top:14px;font-size:13px;line-height:1.6;color:#45423C}
+  .notes h3{font-size:12px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em;color:#6B6760}
+  .notes p{margin:0 0 10px}
   table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:8px}
-  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #E6E2D8}
-  th{color:#6B6760;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
-  td.n{font-variant-numeric:tabular-nums;text-align:right}
-  .warn{color:#993C1D;font-weight:600}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #E6E2D8;vertical-align:top}
+  th{color:#6B6760;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
   .ok{color:#0F6E56;font-weight:600}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Stator vane loader &mdash; motion study</h1>
-  <p class="sub">Side elevation, 1 unit = 1&nbsp;mm. Grey is existing machine, teal is the proposed mechanism. Set the clear height you actually have under the airfoil holder and watch what fits.</p>
+  <h1>Stator vane loader &mdash; three workable concepts</h1>
+  <p class="sub">The vane slot in the holder opens downward, so a vane always has to come up from underneath. The holder has to travel all the way down to the outer band, so anything we hang below it inside the band footprint gets crushed at the bottom of every stroke. All three concepts below park fully outboard and reach in only while the arm is at the top. Set the clear height we actually have under the holder; the ram stroke follows it.</p>
 
   <div class="card">
     <div class="tabs" id="tabs"></div>
-    <svg id="stage" viewBox="0 0 620 470" role="img" aria-label="Animated side elevation of the vane loader mechanism"></svg>
+    <p class="blurb" id="blurb"></p>
+    <svg id="stage" viewBox="0 0 680 470" role="img" aria-label="Animated vane loader concept"></svg>
 
     <div class="ctl">
       <button class="btn" id="play">Pause</button>
       <input class="scrub" type="range" id="scrub" min="0" max="1000" value="0">
-      <div class="fld"><label for="head">Clear height under holder, arm up</label>
-        <input type="range" id="head" min="90" max="470" value="244" style="width:130px">
-        <span class="num" id="headv">244 mm</span></div>
+      <div class="fld"><label for="head">Clear height under holder</label>
+        <input type="range" id="head" min="40" max="300" value="100" style="width:120px">
+        <span class="num" id="headv">100 mm</span></div>
     </div>
 
     <div class="phase" id="phase"></div>
     <div class="verdict" id="verdict"></div>
   </div>
 
-  <div class="notes card" style="margin-top:14px">
-    <h3>Why the headroom number decides this</h3>
-    <p>Concepts A, B and C all hang below the holder and all take their timing from touching the base. The mechanism rides down with the head, so the clear height you need at arm-up is the structure depth <em>plus</em> the full arm and ram travel. Concept D puts everything outboard of the band and reaches in only while the arm is parked at the top, so inside the band footprint it needs nothing during the stroke. Its swing path does dip to about 161&nbsp;mm below the holder at mid-swing, but only with the arm at the top where the clearance is greatest. A shorter arm on a lower pivot, or a two-bar path instead of a pure arc, would flatten that further if your real number is tight.</p>
+  <div class="notes card">
+    <h3>Comparing the three</h3>
     <table>
-      <tr><th>Concept</th><th>Drive</th><th class="n">Depth in footprint</th><th class="n">Clear height needed</th></tr>
-      <tr><td>A &mdash; spring and trip post</td><td>Base contact</td><td class="n">214 mm</td><td class="n warn">414 mm</td></tr>
-      <tr><td>B &mdash; cam track</td><td>Column cam</td><td class="n">214 mm</td><td class="n warn">414 mm</td></tr>
-      <tr><td>C &mdash; air pilot</td><td>Base trip bar</td><td class="n">210 mm</td><td class="n warn">410 mm</td></tr>
-      <tr><td>D &mdash; side swing arm</td><td>Operator arm angle</td><td class="n">0 mm in stroke<br><span style="color:#6B6760">161 mm at top only</span></td><td class="n ok">200 mm (the stroke itself)</td></tr>
+      <tr><th>Concept</th><th>Carry</th><th>Lift</th><th class="n">Reach below holder</th><th>Trade</th></tr>
+      <tr><td><b>1 &mdash; Mechanical shuttle</b></td><td>Linear rails, link off the arm</td><td>Cam groove in the rail</td><td class="n">54 mm</td><td>Fewest parts, no air, nothing to tune. Insertion force comes through the operator's hand via the ramp angle.</td></tr>
+      <tr><td><b>2 &mdash; Air shuttle</b></td><td>Linear rails, air cylinder</td><td>Short-stroke air cylinder</td><td class="n">54 mm</td><td>Insertion force on a regulator dial, which is the one number we do not know. More plumbing, two pilot valves to sequence.</td></tr>
+      <tr><td><b>3 &mdash; Swing nest</b></td><td>Vertical-axis pivot, link off the arm</td><td>Cam at the station</td><td class="n ok">40 mm</td><td>Shallowest envelope and one bearing instead of rails. Sweeps a wide plan area, so it has to clear the band fixture and the guard.</td></tr>
     </table>
-    <h3 style="margin-top:16px">Still unresolved</h3>
-    <p>The insertion force is unmeasured, and it sets the swing spring rate in D exactly as it set the power spring in A. The insertion travel is also unknown, so the 34&nbsp;mm seating stroke drawn here is a placeholder. The last 13&deg; of the swing in D lifts the nest about 34&nbsp;mm but also shifts it 8&nbsp;mm sideways, so the nest wants a short straight final segment rather than a pure arc. The latch release and reset profile that gives D its timing has not been synthesised yet &mdash; what is drawn is the motion it has to produce, not a solved linkage.</p>
+
+    <h3 style="margin-top:16px">Why they all look like this</h3>
+    <p>A pivoting arm that swings in a vertical plane was tried and discarded. An arm sweeps a radius equal to its own length, and reaching from outboard of the band to the holder centreline needs about 110&nbsp;mm of reach, so the arc dips roughly that far below the holder. That is more than we have. Concept 3 gets around it by pivoting about a <em>vertical</em> axis, so the nest sweeps sideways through the gap with no vertical travel at all.</p>
+
+    <h3>Still unresolved</h3>
+    <p>The insertion force is unmeasured, and it sets the ramp angle in concept 1, the regulator setting in concept 2, and the cam load in concept 3. Pressing a vane into the holder against a kitchen scale would give us that number in five minutes, and it is the single most useful thing anyone can do next.</p>
+    <p>The insertion travel is also unknown, so the 48&nbsp;mm lift drawn here is sized to clear the nest, not measured off the holder. The rails in concepts 1 and 2 are drawn as one bar in side elevation; they are really a pair either side of the vane, so the vane passes up between them. The drive linkage that gives any of these their timing has not been synthesised &mdash; what is animated is the motion it has to produce.</p>
+    <p>The clear height defaults to 100&nbsp;mm here, scaled off the assembly renders. Someone should put a rule on the machine and set it to the real number.</p>
   </div>
 </div>
 
 <script>
 var CONC = {
-  A:{name:"A — spring and trip post", kind:"old", depth:214, trip:262, tripLabel:"telescoping trip post",
-     blurb:"Arm pull drives a post onto the base; the post trips a bell crank and a power spring fires the pusher."},
-  B:{name:"B — cam track", kind:"old", depth:214, trip:214, tripLabel:"cam plate on column",
-     blurb:"A follower rides a profiled slot in a column-mounted cam plate, so pusher position is a direct function of arm position."},
-  C:{name:"C — air pilot", kind:"old", depth:210, trip:252, tripLabel:"base trip bar",
-     blurb:"A base-mounted bar trips a roller pilot valve; shop air drives a spring-return cylinder, regulator sets the force."},
-  D:{name:"D — side swing arm", kind:"new", depth:0, trip:196, tripLabel:"parked outboard",
-     blurb:"Everything mounts outboard of the band. A swing arm carries one vane in from a side magazine and seats it with the arm at the top, then parks clear before the pull begins."}
+  S1:{name:"1 — Mechanical shuttle", view:"side", reach:54, air:false,
+      blurb:"Rails outboard of the band carry a cantilevered nest in under the holder. A cam groove in the rail lifts the nest over the last stretch of travel and seats the vane. One input, no air, no springs to size."},
+  S2:{name:"2 — Air shuttle", view:"side", reach:54, air:true,
+      blurb:"Same carry, but a slide cylinder moves the carriage and a short-stroke lift cylinder seats the vane, both piloted off valves tripped when the arm reaches the top. A regulator sets the insertion force directly."},
+  S3:{name:"3 — Swing nest", view:"plan", reach:40, air:false,
+      blurb:"Plan view. A plate pivoting about a vertical post outboard of the band sweeps the nest sideways through the gap, so the carry costs no vertical travel at all. A cam at the station does the short lift."}
 };
-var ORDER=["A","B","C","D"];
-var cur="A", t=0, playing=true, H=244, last=0;
+var ORDER=["S1","S2","S3"];
+var cur="S1", t=0, playing=true, H=100, last=0;
+var HOLDER_BOT=108, BAND_TOP_NOM=352, STROKE=200;
 
-var HOLDER_BOT=108, BAND_TOP_NOM=352, STROKE=200, SEAT=34;
-
-function seg(t, rows){
-  for(var i=0;i<rows.length;i++){
-    var r=rows[i];
-    if(t>=r[0] && t<=r[1]){
-      var u=(r[1]-r[0])<=0?1:(t-r[0])/(r[1]-r[0]);
-      var e=u*u*(3-2*u);
-      return r[2]+(r[3]-r[2])*e;
-    }
-  }
+function seg(t,rows){
+  for(var i=0;i<rows.length;i++){ var r=rows[i];
+    if(t>=r[0]&&t<=r[1]){ var u=(r[1]-r[0])<=0?1:(t-r[0])/(r[1]-r[0]); var e=u*u*(3-2*u); return r[2]+(r[3]-r[2])*e; } }
   return rows[rows.length-1][3];
 }
-var OLD_HEAD=[[0,.10,0,0],[.10,.45,0,150],[.45,.58,150,175],[.58,.68,175,200],[.68,.90,200,0],[.90,1,0,0]];
-var OLD_PUSH=[[0,.45,0,0],[.45,.58,0,SEAT],[.58,.68,SEAT,SEAT],[.68,.90,SEAT,0],[.90,1,0,0]];
-var D_HEAD  =[[0,.14,0,0],[.14,.24,0,20],[.24,.58,20,170],[.58,.68,170,200],[.68,.95,200,0],[.95,1,0,0]];
-var D_PHI   =[[0,.14,-110,20.4],[.14,.24,20.4,-110],[.24,1,-110,-110]];
+var T_HEAD =[[0,.32,0,0],[.32,.42,0,20],[.42,.62,20,170],[.62,.70,170,200],[.70,.95,200,0],[.95,1,0,0]];
+var T_SLIDE=[[0,.10,505,366],[.10,.24,366,366],[.24,.32,366,505],[.32,1,505,505]];
+var T_LIFT =[[0,.10,0,0],[.10,.16,0,48],[.16,.20,48,48],[.20,.24,48,0],[.24,1,0,0]];
+var T_SWING=[[0,.10,74,0],[.10,.24,0,0],[.24,.32,0,74],[.32,1,74,74]];
+
+function R(x,y,w,h,f,s,ex){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+f+'" stroke="'+(s||"none")+'" stroke-width="1.1"'+(ex||"")+'/>';}
+function TX(x,y,s,c,a,z){return '<text x="'+x+'" y="'+y+'" fill="'+(c||"#6B6760")+'" font-size="'+(z||10.5)+'" text-anchor="'+(a||"start")+'" font-family="ui-sans-serif,Helvetica,Arial">'+s+'</text>';}
+
+var STEEL="#CBC6BC",STEEL_S="#9A958A",MECH="#7FB3A3",MECH_S="#2F6B5B",DRIVE="#D98A62",DRIVE_S="#A6512A",VANE="#D9A93A",VANE_S="#8A6511";
 
 function phaseText(c,t){
-  if(c.kind==="old"){
-    if(t<.10) return "<b>Top dwell.</b> Vane staged in the channel, mechanism hanging below the holder.";
-    if(t<.45) return "<b>Operator pulls the arm down.</b> The whole stack descends toward the base.";
-    if(t<.58) return "<b>Trip engages.</b> The "+c.tripLabel+" takes up, the pusher rises and seats the vane in the holder.";
-    if(t<.68) return "<b>Shop air finishes the stroke.</b> The vane is driven into the outer band.";
-    if(t<.90) return "<b>Arm raises.</b> Mechanism resets, next vane indexes down.";
-    return "<b>Top dwell.</b> Ready for the next cycle.";
-  }
-  if(t<.14) return "<b>Arm at top, latch releases.</b> The swing arm carries a vane in from the side magazine; the last 13&deg; lifts and seats it in the holder.";
-  if(t<.24) return "<b>Operator begins the pull.</b> The first 20&nbsp;mm of travel swings the arm back out and re-cocks it. Next vane drops into the nest.";
-  if(t<.58) return "<b>Arm descends.</b> Nothing of the loader is inside the band footprint.";
-  if(t<.68) return "<b>Shop air finishes the stroke.</b> The vane is driven into the outer band.";
+  if(t<.10) return c.view==="plan"
+    ? "<b>Arm at top, latch releases.</b> The plate sweeps the nest sideways through the gap and parks it under the holder. No vertical travel on the way in."
+    : "<b>Arm at top, latch releases.</b> The shuttle slides in and parks a vane under the holder, "+c.reach+"&nbsp;mm below the holder face.";
+  if(t<.20) return "<b>Lift.</b> The vane is pushed 48&nbsp;mm up into the downward-opening slot and seats in the holder.";
+  if(t<.32) return "<b>Retract.</b> The empty nest "+(c.view==="plan"?"swings":"slides")+" back clear of the band footprint; the next vane drops in.";
+  if(t<.62) return "<b>Arm descends.</b> Nothing of the loader is inside the band footprint.";
+  if(t<.70) return "<b>Shop air finishes the stroke.</b> The vane is driven into the outer band.";
   if(t<.95) return "<b>Arm raises.</b> Loader still parked outboard.";
   return "<b>Top of travel.</b> Latch about to release for the next load.";
 }
 
-function R(x,y,w,h,f,s,extra){
-  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+f+'" stroke="'+(s||"none")+'" stroke-width="1.1"'+(extra||"")+'/>';
-}
-function T(x,y,txt,col,anc,sz){
-  return '<text x="'+x+'" y="'+y+'" fill="'+(col||"#6B6760")+'" font-size="'+(sz||10.5)+'" text-anchor="'+(anc||"start")+'" font-family="ui-sans-serif,Helvetica,Arial">'+txt+'</text>';
-}
-
-var STEEL="#CBC6BC", STEEL_S="#9A958A", MECH="#7FB3A3", MECH_S="#2F6B5B", DRIVE="#D98A62", DRIVE_S="#A6512A", VANE="#D9A93A", VANE_S="#8A6511";
-
-function render(){
-  var c=CONC[cur];
-  var headY = seg(t, c.kind==="old"?OLD_HEAD:D_HEAD);
-  var bandShift = H - BAND_TOP_NOM + HOLDER_BOT;
-  var bandTop = BAND_TOP_NOM + bandShift;
-  var g=[];
-
-  // ---- ground: base, band holder, band ----
+function drawSide(c,g,headY){
+  var cx=seg(t,T_SLIDE), lift=seg(t,T_LIFT), nx=cx-110, deposited=t>.70;
+  var bandShift=H-BAND_TOP_NOM+HOLDER_BOT, bandTop=BAND_TOP_NOM+bandShift;
   g.push('<g transform="translate(0,'+bandShift.toFixed(2)+')">');
   g.push(R(60,400,480,55,STEEL,STEEL_S));
   g.push(R(171,368,170,32,STEEL,STEEL_S));
   g.push(R(191,352,140,16,"#B9B3A6",STEEL_S));
-  g.push(T(345,424,"base / outer band holder","#6B6760","start"));
-  // deposited vane
-  var deposited = t>.68;
+  g.push(TX(345,424,"base / outer band holder","#6B6760"));
   if(deposited) g.push(R(251,340,10,16,VANE,VANE_S));
   g.push('</g>');
 
-  // ---- head group ----
   g.push('<g transform="translate(0,'+headY.toFixed(2)+')">');
   g.push(R(240,10,32,24,STEEL,STEEL_S));
-  g.push(R(150,34,335,28,STEEL,STEEL_S));
-  g.push(T(158,52,"press head","#5F5B54","start"));
+  g.push(R(150,34,430,28,STEEL,STEEL_S));
+  g.push(TX(158,52,"press head","#5F5B54"));
   g.push(R(198,62,52,46,"#BDB7AC",STEEL_S));
   g.push(R(262,62,52,46,"#BDB7AC",STEEL_S));
-  g.push(T(194,88,"airfoil holder","#5F5B54","end"));
-
-  var push = c.kind==="old" ? seg(t,OLD_PUSH) : 0;
-  var seated = c.kind==="old" ? (push>SEAT-0.5) : false;
-  var phi = c.kind==="old" ? 0 : seg(t,D_PHI);
-
-  if(c.kind==="old"){
-    // channel + liners
-    g.push(R(240,108,32,66,MECH,MECH_S));
-    g.push(R(250,112,12,58,"#FFFEFB",MECH_S));
-    // pusher blade + rod
-    g.push(R(251,174-push,10,62,DRIVE,DRIVE_S));
-    g.push(R(252,236-push,8,64,DRIVE,DRIVE_S));
-    // bell crank
-    g.push('<path d="M 230 322 L 282 300 L 282 322 Z" fill="'+MECH+'" stroke="'+MECH_S+'" stroke-width="1.1"/>');
-    g.push('<circle cx="268" cy="311" r="4" fill="#FFFEFB" stroke="'+MECH_S+'"/>');
-    g.push(T(288,306,"bell crank","#5F5B54","start"));
-    if(cur==="A"){
-      g.push(R(252,322,16,48,DRIVE,DRIVE_S));
-      g.push(R(256,348,8,22,"#F0E4DA",DRIVE_S));
-      g.push(T(272,340,"telescoping trip post","#A6512A","start"));
-    }
-    if(cur==="B"){
-      g.push(R(150,230,20,88,DRIVE,DRIVE_S));
-      g.push('<path d="M 160 318 L 160 266 L 170 246 L 170 234" fill="none" stroke="#FFFEFB" stroke-width="7" stroke-linecap="round"/>');
-      g.push('<circle cx="160" cy="'+(312-push*1.4).toFixed(1)+'" r="5" fill="#FFFEFB" stroke="'+DRIVE_S+'" stroke-width="1.4"/>');
-      g.push('<line x1="165" y1="'+(312-push*1.4).toFixed(1)+'" x2="230" y2="322" stroke="'+MECH_S+'" stroke-width="3"/>');
-      g.push(T(146,332,"cam plate, grounded to column","#A6512A","start"));
-    }
-    if(cur==="C"){
-      g.push(R(244,230,32,88,MECH,MECH_S));
-      g.push(R(254,222,12,'8',"#9A958A",STEEL_S));
-      g.push(T(240,340,"spring-return cylinder","#5F5B54","start"));
-      g.push(R(300,240,40,36,DRIVE,DRIVE_S));
-      g.push(T(344,256,"pilot valve","#A6512A","start"));
-      g.push(R(314,276,12,24,DRIVE,DRIVE_S));
-    }
-    g.push(T(236,146,"vane channel","#2F6B5B","end"));
-    // vane
-    if(!deposited) g.push(R(251,(132-push).toFixed(1),10,30,VANE,VANE_S));
-  } else {
-    // side plate + magazine + pivot boss
-    g.push(R(463,62,16,268,STEEL,STEEL_S));
-    g.push(R(396,150,69,16,MECH,MECH_S));
-    g.push(R(433,200,28,92,MECH,MECH_S));
-    g.push(R(437,204,20,84,"#FFFEFB",MECH_S));
-    g.push(T(430,196,"side magazine","#2F6B5B","end"));
-    // stacked vanes in magazine
-    for(var i=0;i<4;i++) g.push(R(442,214+i*18,10,14,VANE,VANE_S,' opacity="0.55"'));
-    // swing arm
-    var px=396, py=164, L=149, a=phi*Math.PI/180;
-    var tx=px-L*Math.cos(a), ty=py-L*Math.sin(a);
-    var nx=-Math.sin(a), ny=Math.cos(a);
-    var hw=5;
-    g.push('<path d="M '+(px+nx*hw).toFixed(1)+' '+(py+ny*hw).toFixed(1)+
-            ' L '+(tx+nx*hw).toFixed(1)+' '+(ty+ny*hw).toFixed(1)+
-            ' L '+(tx-nx*hw).toFixed(1)+' '+(ty-ny*hw).toFixed(1)+
-            ' L '+(px-nx*hw).toFixed(1)+' '+(py-ny*hw).toFixed(1)+
-            ' Z" fill="'+DRIVE+'" stroke="'+DRIVE_S+'" stroke-width="1.1"/>');
-    g.push('<circle cx="'+px+'" cy="'+py+'" r="6.5" fill="#FFFEFB" stroke="'+MECH_S+'" stroke-width="1.6"/>');
-    g.push('<circle cx="'+px+'" cy="'+py+'" r="12" fill="none" stroke="'+DRIVE_S+'" stroke-width="1.2" stroke-dasharray="3 3"/>');
-    g.push(T(px+18,py-20,"pivot + swing spring","#A6512A","start"));
-    // nest at tip
-    g.push('<g transform="translate('+tx.toFixed(1)+','+ty.toFixed(1)+') rotate('+(-phi).toFixed(1)+')">');
-    g.push(R(-9,-10,18,20,"none",MECH_S));
-    g.push('</g>');
-    // swept arc
-    g.push('<path d="M '+(px-L*Math.cos(-110*Math.PI/180)).toFixed(1)+' '+(py-L*Math.sin(-110*Math.PI/180)).toFixed(1)+
-           ' A '+L+' '+L+' 0 0 0 '+(px-L*Math.cos(20.4*Math.PI/180)).toFixed(1)+' '+(py-L*Math.sin(20.4*Math.PI/180)).toFixed(1)+
-           '" fill="none" stroke="'+DRIVE_S+'" stroke-width="1" stroke-dasharray="2 5" opacity="0.6"/>');
-    // operator arm + drive link
-    var psi = -(headY/STROKE)*52;
-    var ax=485, ay=48, ar=a;
-    var ex=ax+58*Math.cos(psi*Math.PI/180), ey=ay-58*Math.sin(psi*Math.PI/180);
-    g.push('<line x1="'+ax+'" y1="'+ay+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+STEEL_S+'" stroke-width="5" stroke-linecap="round"/>');
-    g.push('<circle cx="'+ax+'" cy="'+ay+'" r="4" fill="#FFFEFB" stroke="'+STEEL_S+'"/>');
-    g.push(T(ax+62,ay-18,"operator arm","#5F5B54","start"));
-    var cx2=ax+30*Math.cos((psi-120)*Math.PI/180), cy2=ay-30*Math.sin((psi-120)*Math.PI/180);
-    var lx=px+34*Math.cos((phi+130)*Math.PI/180), ly=py-34*Math.sin((phi+130)*Math.PI/180);
-    g.push('<line x1="'+cx2.toFixed(1)+'" y1="'+cy2.toFixed(1)+'" x2="'+lx.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="'+DRIVE_S+'" stroke-width="2" stroke-dasharray="5 3"/>');
-    g.push('<line x1="'+px+'" y1="'+py+'" x2="'+lx.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="'+DRIVE_S+'" stroke-width="2.5"/>');
-    g.push(T(392,118,"latch / reset link","#A6512A","end"));
-    // vane: carried by nest until seated, then in holder
-    seated = phi>=16;
-    if(!deposited){
-      if(seated) g.push(R(251,72,10,30,VANE,VANE_S));
-      else g.push('<g transform="translate('+tx.toFixed(1)+','+ty.toFixed(1)+') rotate('+(-phi).toFixed(1)+')">'+R(-5,-15,10,30,VANE,VANE_S)+'</g>');
-    }
-    if(t>=.24 && t<.95) g.push('<g transform="translate('+tx.toFixed(1)+','+ty.toFixed(1)+') rotate('+(-phi).toFixed(1)+')">'+R(-5,-15,10,30,VANE,VANE_S,' opacity="0.8"')+'</g>');
+  g.push(TX(194,88,"airfoil holder","#5F5B54","end"));
+  // magazine
+  g.push(R(380,62,30,34,MECH,MECH_S));
+  g.push(R(384,66,22,26,"#FFFEFB",MECH_S));
+  g.push(R(390,69,10,10,VANE,VANE_S,' opacity="0.55"'));
+  g.push(R(390,81,10,10,VANE,VANE_S,' opacity="0.55"'));
+  g.push(TX(376,84,"side magazine","#2F6B5B","end"));
+  // rails
+  g.push(R(340,96,200,10,MECH,MECH_S,' opacity="0.5"'));
+  g.push(TX(416,92,"twin rails, outboard of band","#2F6B5B"));
+  g.push('<line x1="366" y1="90" x2="505" y2="90" stroke="'+DRIVE_S+'" stroke-width="1" stroke-dasharray="2 5" opacity="0.6"/>');
+  if(!c.air){
+    g.push('<path d="M 505 103 L 420 103 L 372 97" fill="none" stroke="'+DRIVE_S+'" stroke-width="2" opacity="0.85"/>');
+    g.push('<circle cx="'+cx.toFixed(1)+'" cy="'+(103-lift*0.125).toFixed(1)+'" r="3.4" fill="#FFFEFB" stroke="'+DRIVE_S+'" stroke-width="1.4"/>');
+    g.push(TX(566,150,"cam groove lifts the nest","#A6512A","end"));
+  }
+  // carriage, finger, nest
+  g.push(R(cx-20,100,40,20,DRIVE,DRIVE_S));
+  g.push(R(nx+8,112,(cx-nx-8),8,DRIVE,DRIVE_S));
+  g.push(R(nx+5,120,8,36,DRIVE,DRIVE_S));
+  g.push(R(nx-6,(156-lift),12,6,DRIVE,DRIVE_S));
+  g.push('<line x1="'+(nx-12)+'" y1="158" x2="'+(nx-12)+'" y2="112" stroke="'+DRIVE_S+'" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>');
+  g.push('<path d="M '+(nx-15)+' 120 L '+(nx-12)+' 112 L '+(nx-9)+' 120 Z" fill="'+DRIVE_S+'"/>');
+  g.push(TX(nx-20,152,"nest lifter","#A6512A","end"));
+  g.push(TX(cx+26,116,"shuttle carriage","#A6512A"));
+  if(c.air){
+    g.push(R(496,66,66,22,MECH,MECH_S));
+    g.push(TX(562,100,"slide cylinder","#2F6B5B","end"));
+    g.push('<line x1="496" y1="77" x2="'+(cx+20)+'" y2="100" stroke="'+MECH_S+'" stroke-width="2.5"/>');
+    g.push(R(344,118,30,20,MECH,MECH_S));
+    g.push(TX(342,133,"pilot valve","#2F6B5B","end"));
+    g.push('<path d="M 529 66 Q 545 40 500 36 L 300 36" fill="none" stroke="'+MECH_S+'" stroke-width="1.6" stroke-dasharray="4 3"/>');
+    g.push(TX(300,32,"shop air via regulator","#2F6B5B"));
+  }
+  // operator arm
+  var psi=-(headY/Math.max(H,1))*52, ax=590, ay=48;
+  g.push('<line x1="'+ax+'" y1="'+ay+'" x2="'+(ax+44*Math.cos(psi*Math.PI/180)).toFixed(1)+'" y2="'+(ay-44*Math.sin(psi*Math.PI/180)).toFixed(1)+'" stroke="'+STEEL_S+'" stroke-width="5" stroke-linecap="round"/>');
+  g.push('<circle cx="'+ax+'" cy="'+ay+'" r="4" fill="#FFFEFB" stroke="'+STEEL_S+'"/>');
+  g.push(TX(ax,26,"operator arm","#5F5B54","middle"));
+  if(!c.air){
+    g.push('<line x1="'+(cx+20)+'" y1="106" x2="'+(ax-4)+'" y2="'+(ay+14)+'" stroke="'+DRIVE_S+'" stroke-width="2" stroke-dasharray="5 3"/>');
+    g.push(TX(566,172,"latch / reset link","#A6512A","end"));
+  }
+  // vane
+  if(!deposited){
+    if(t>=0.20) g.push(R(251,78,10,30,VANE,VANE_S));
+    else g.push(R(nx-5,(126-lift),10,30,VANE,VANE_S));
   }
   g.push('</g>');
 
-  // ---- clearance band + collision ----
-  var mechBot = HOLDER_BOT + c.depth + headY;
-  var intr = Math.max(0, mechBot - bandTop);
-  var gapNow = Math.max(0, bandTop - (HOLDER_BOT+headY));
+  // clearance + interference
   g.push('<line x1="176" y1="'+(HOLDER_BOT+headY).toFixed(1)+'" x2="176" y2="'+bandTop.toFixed(1)+'" stroke="#9A958A" stroke-width="1" stroke-dasharray="3 3"/>');
-  g.push(T(170,((HOLDER_BOT+headY+bandTop)/2).toFixed(1),gapNow.toFixed(0)+" mm clear","#6B6760","end"));
-  if(intr>0.5){
-    g.push(R(191,bandTop.toFixed(1),140,intr.toFixed(1),"rgba(211,63,43,0.20)","#D33F2B"));
-    g.push(T(336,(bandTop+Math.min(intr,20)).toFixed(1),"interference "+intr.toFixed(0)+" mm","#A82E1C","start",11));
+  g.push(TX(170,((HOLDER_BOT+headY+bandTop)/2).toFixed(1),Math.max(0,bandTop-HOLDER_BOT-headY).toFixed(0)+" mm clear","#6B6760","end"));
+  var reachBot=HOLDER_BOT+c.reach+headY, over=reachBot-bandTop;
+  if(over>0.5 && cx<400){
+    g.push(R(191,bandTop.toFixed(1),140,over.toFixed(1),"rgba(211,63,43,0.20)","#D33F2B"));
+    g.push(TX(336,(bandTop+Math.min(over,20)).toFixed(1),"interference "+over.toFixed(0)+" mm","#A82E1C","start",11));
   }
+  return H+226;
+}
 
-  document.getElementById("stage").innerHTML=g.join("");
+function drawPlan(c,g){
+  var sw=seg(t,T_SWING), lift=seg(t,T_LIFT), deposited=t>.70;
+  var bcx=256, bcy=215, pvx=430, pvy=250;
+  var stA=Math.atan2(110-pvy,256-pvx), Rr=Math.hypot(256-pvx,110-pvy);
+  var a=stA+sw*Math.PI/180;
+  var nxp=pvx+Rr*Math.cos(a), nyp=pvy+Rr*Math.sin(a);
+  // band
+  g.push('<circle cx="'+bcx+'" cy="'+bcy+'" r="100" fill="none" stroke="#B9B3A6" stroke-width="28"/>');
+  g.push('<circle cx="'+bcx+'" cy="'+bcy+'" r="100" fill="none" stroke="'+STEEL_S+'" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>');
+  g.push(TX(bcx,bcy+4,"outer band","#5F5B54","middle",12));
+  g.push(TX(bcx,bcy+20,"(band fixture below)","#8A857D","middle",10));
+  // holder station at 12 o'clock
+  g.push(R(233,93,46,34,"#BDB7AC",STEEL_S));
+  g.push(R(250,97,12,26,"#FFFEFB",STEEL_S));
+  g.push(TX(228,102,"holder slot","#5F5B54","end"));
+  // swept arc
+  g.push('<path d="M '+(pvx+Rr*Math.cos(stA)).toFixed(1)+' '+(pvy+Rr*Math.sin(stA)).toFixed(1)+
+         ' A '+Rr.toFixed(1)+' '+Rr.toFixed(1)+' 0 0 1 '+(pvx+Rr*Math.cos(stA+74*Math.PI/180)).toFixed(1)+' '+(pvy+Rr*Math.sin(stA+74*Math.PI/180)).toFixed(1)+
+         '" fill="none" stroke="'+DRIVE_S+'" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"/>');
+  // magazine at parked station
+  var mx=pvx+Rr*Math.cos(stA+74*Math.PI/180), my=pvy+Rr*Math.sin(stA+74*Math.PI/180);
+  g.push('<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="19" fill="'+MECH+'" stroke="'+MECH_S+'"/>');
+  g.push('<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="11" fill="#FFFEFB" stroke="'+MECH_S+'"/>');
+  g.push(TX(mx.toFixed(1),(my-26).toFixed(1),"side magazine","#2F6B5B","middle"));
+  // swing plate
+  var ux=Math.cos(a), uy=Math.sin(a), vx=-uy, vy=ux;
+  g.push('<path d="M '+(pvx+vx*17).toFixed(1)+' '+(pvy+vy*17).toFixed(1)+
+         ' L '+(nxp+vx*11).toFixed(1)+' '+(nyp+vy*11).toFixed(1)+
+         ' L '+(nxp-vx*11).toFixed(1)+' '+(nyp-vy*11).toFixed(1)+
+         ' L '+(pvx-vx*17).toFixed(1)+' '+(pvy-vy*17).toFixed(1)+' Z" fill="'+DRIVE+'" stroke="'+DRIVE_S+'" stroke-width="1.1"/>');
+  g.push('<circle cx="'+pvx+'" cy="'+pvy+'" r="9" fill="#FFFEFB" stroke="'+MECH_S+'" stroke-width="2"/>');
+  g.push(TX(pvx+16,pvy+4,"vertical pivot post","#2F6B5B"));
+  g.push(TX(pvx+16,pvy+18,"(outboard of band)","#8A857D"));
+  // nest + vane
+  g.push('<g transform="translate('+nxp.toFixed(1)+','+nyp.toFixed(1)+') rotate('+(a*180/Math.PI+90).toFixed(1)+')">');
+  g.push(R(-10,-15,20,30,"none",DRIVE_S));
+  if(!deposited && t<0.20) g.push(R(-5,-13,10,26,VANE,VANE_S));
+  g.push('</g>');
+  if(t>=0.20 && !deposited) g.push(R(251,97,10,26,VANE,VANE_S));
+  if(deposited) g.push(R(251,97,10,26,VANE,VANE_S,' opacity="0.45"'));
+  // side inset showing the vertical envelope
+  g.push('<g transform="translate(438,286)">');
+  g.push(R(0,0,206,116,"#F6F4EE","#E0DCD2"));
+  g.push(TX(10,16,"vertical envelope at the station","#6B6760","start",10));
+  g.push(R(14,26,74,22,"#BDB7AC",STEEL_S));
+  g.push(R(100,26,74,22,"#BDB7AC",STEEL_S));
+  g.push(R(88,26,12,22,"#FFFEFB",STEEL_S));
+  g.push(R(80,(62-lift*0.5).toFixed(1),28,7,DRIVE,DRIVE_S));
+  g.push(R(89,(38-lift*0.5).toFixed(1),10,24,VANE,VANE_S));
+  g.push('<line x1="70" y1="70" x2="70" y2="46" stroke="'+DRIVE_S+'" stroke-width="1.2" stroke-dasharray="3 3"/>');
+  g.push('<path d="M 67 52 L 70 44 L 73 52 Z" fill="'+DRIVE_S+'"/>');
+  g.push('<line x1="188" y1="48" x2="188" y2="88" stroke="#9A958A" stroke-width="1"/>');
+  g.push(TX(182,72,c.reach+" mm","#6B6760","end",10));
+  g.push(R(14,88,160,10,MECH,MECH_S,' opacity="0.45"'));
+  g.push(TX(14,110,"plate sweeps in this gap, no vertical travel","#8A857D","start",9.5));
+  g.push('</g>');
+  return 430;
+}
+
+function render(){
+  var c=CONC[cur], g=[], h;
+  var headY = c.view==="side" ? seg(t,T_HEAD)*(H/200) : 0;
+  h = c.view==="side" ? drawSide(c,g,headY) : drawPlan(c,g);
+  var st=document.getElementById("stage");
+  st.setAttribute("viewBox","0 0 680 "+h.toFixed(0));
+  st.innerHTML=g.join("");
   document.getElementById("phase").innerHTML=phaseText(c,t);
-
-  var need = c.kind==="old" ? c.depth+STROKE : STROKE;
   var v=document.getElementById("verdict");
-  if(H>=need){
+  if(H>=c.reach){
     v.className="verdict good";
-    v.innerHTML="<b>Fits.</b> This concept needs <span class='num'>"+need+" mm</span> of clear height under the holder at arm-up; you have <span class='num'>"+H+" mm</span>."+
-      (c.kind==="new"?" Nothing of the loader sits inside the band footprint during the stroke.":"");
+    v.innerHTML="<b>Fits.</b> This loader reaches <span class='num'>"+c.reach+" mm</span> below the holder face, and only at the moment of transfer with the arm at the top. We have <span class='num'>"+H+" mm</span>. During the stroke nothing of it is inside the band footprint, so any clear height above "+c.reach+" mm works.";
   } else {
     v.className="verdict bad";
-    v.innerHTML="<b>Does not fit.</b> This concept needs <span class='num'>"+need+" mm</span> of clear height under the holder at arm-up (structure depth "+c.depth+" mm plus "+STROKE+" mm of travel). You have <span class='num'>"+H+" mm</span>, short by <span class='num'>"+(need-H)+" mm</span>.";
+    v.innerHTML="<b>Too tight.</b> The transfer needs <span class='num'>"+c.reach+" mm</span> below the holder face with the arm at the top; we have <span class='num'>"+H+" mm</span>. A shallower nest or a shorter lift would close the gap.";
   }
 }
 
 function tabs(){
   var h=[];
-  for(var i=0;i<ORDER.length;i++){
-    var k=ORDER[i], c=CONC[k];
-    h.push('<button class="tab'+(k===cur?" on":"")+(c.kind==="new"?" new":"")+'" data-k="'+k+'">'+c.name+'</button>');
-  }
+  for(var i=0;i<ORDER.length;i++){var k=ORDER[i];h.push('<button class="tab'+(k===cur?" on":"")+'" data-k="'+k+'">'+CONC[k].name+'</button>');}
   document.getElementById("tabs").innerHTML=h.join("");
   var bs=document.querySelectorAll(".tab");
-  for(var j=0;j<bs.length;j++){
-    bs[j].onclick=function(){ cur=this.getAttribute("data-k"); t=0; tabs(); render(); };
-  }
+  for(var j=0;j<bs.length;j++) bs[j].onclick=function(){cur=this.getAttribute("data-k");t=0;tabs();render();};
+  document.getElementById("blurb").textContent=CONC[cur].blurb;
 }
-
-document.getElementById("play").onclick=function(){
-  playing=!playing; this.textContent=playing?"Pause":"Play";
-};
-document.getElementById("scrub").oninput=function(){
-  playing=false; document.getElementById("play").textContent="Play";
-  t=this.value/1000; render();
-};
-document.getElementById("head").oninput=function(){
-  H=+this.value; document.getElementById("headv").textContent=H+" mm"; render();
-};
-
+document.getElementById("play").onclick=function(){playing=!playing;this.textContent=playing?"Pause":"Play";};
+document.getElementById("scrub").oninput=function(){playing=false;document.getElementById("play").textContent="Play";t=this.value/1000;render();};
+document.getElementById("head").oninput=function(){H=+this.value;document.getElementById("headv").textContent=H+" mm";render();};
 function loop(ts){
-  if(!last) last=ts;
-  var dt=(ts-last)/1000; last=ts;
-  if(playing){
-    t+=dt/9;
-    if(t>1) t-=1;
-    document.getElementById("scrub").value=Math.round(t*1000);
-    render();
-  }
+  if(!last) last=ts; var dt=(ts-last)/1000; last=ts;
+  if(playing){ t+=dt/9; if(t>1) t-=1; document.getElementById("scrub").value=Math.round(t*1000); render(); }
   requestAnimationFrame(loop);
 }
 tabs(); render(); requestAnimationFrame(loop);
