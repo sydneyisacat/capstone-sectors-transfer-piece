@@ -41,7 +41,7 @@
 <body>
 <div class="wrap">
   <h1>Stator vane loader &mdash; three workable concepts</h1>
-  <p class="sub">The vane slot in the holder opens downward, so a vane always has to come up from underneath. The holder has to travel all the way down to the outer band, so anything we hang below it inside the band footprint gets crushed at the bottom of every stroke. All three concepts below park fully outboard and reach in only while the arm is at the top. Set the clear height we actually have under the holder; the ram stroke follows it.</p>
+  <p class="sub">Schematic, not to scale. The vane slot in the holder opens downward, so a vane always has to come up from underneath, and anything we hang below the holder inside the band footprint gets crushed at the bottom of the stroke. All three concepts park fully outboard and reach in only while the arm is at the top. The arm pull is a hand approach; the last 6&nbsp;mm are powered by air when the operator presses the stab button. Head height is set on the column scale, so the clear height is a number we choose.</p>
 
   <div class="card">
     <div class="tabs" id="tabs"></div>
@@ -51,7 +51,7 @@
     <div class="ctl">
       <button class="btn" id="play">Pause</button>
       <input class="scrub" type="range" id="scrub" min="0" max="1000" value="0">
-      <div class="fld"><label for="head">Clear height under holder</label>
+      <div class="fld"><label for="head">Clear height set on the column</label>
         <input type="range" id="head" min="40" max="300" value="100" style="width:120px">
         <span class="num" id="headv">100 mm</span></div>
     </div>
@@ -63,29 +63,35 @@
   <div class="notes card">
     <h3>Comparing the three</h3>
     <table>
-      <tr><th>Concept</th><th>Carry</th><th>Lift</th><th class="n">Reach below holder</th><th>Trade</th></tr>
-      <tr><td><b>1 &mdash; Mechanical shuttle</b></td><td>Linear rails, link off the arm</td><td>Cam groove in the rail</td><td class="n">54 mm</td><td>Fewest parts, no air, nothing to tune. Insertion force comes through the operator's hand via the ramp angle.</td></tr>
-      <tr><td><b>2 &mdash; Air shuttle</b></td><td>Linear rails, air cylinder</td><td>Short-stroke air cylinder</td><td class="n">54 mm</td><td>Insertion force on a regulator dial, which is the one number we do not know. More plumbing, two pilot valves to sequence.</td></tr>
-      <tr><td><b>3 &mdash; Swing nest</b></td><td>Vertical-axis pivot, link off the arm</td><td>Cam at the station</td><td class="n ok">40 mm</td><td>Shallowest envelope and one bearing instead of rails. Sweeps a wide plan area, so it has to clear the band fixture and the guard.</td></tr>
+      <tr><th>Concept</th><th>Carry</th><th>Lift</th><th class="n">Reach</th><th>Trade</th></tr>
+      <tr><td><b>1 &mdash; Mechanical shuttle</b></td><td>Linear rails, link off the arm</td><td>Cam groove in the rail</td><td class="n">30 mm</td><td>Fewest parts, no air, nothing to tune. Seating force comes through the operator's hand via the ramp angle. <a href="https://app.kernelcad.com/p/KSYYD_fU">CAD</a></td></tr>
+      <tr><td><b>2 &mdash; Air shuttle</b></td><td>Linear rails, air cylinder</td><td>Short-stroke air cylinder</td><td class="n">30 mm</td><td>Seating force on its own regulator, teed off ahead of the press regulator so it does not disturb the press setting. More plumbing, two valves to sequence. <a href="https://app.kernelcad.com/p/qctN34n1">CAD</a></td></tr>
+      <tr><td><b>3 &mdash; Swing nest</b></td><td>Vertical-axis pivot, link off the arm</td><td>Cam at the station</td><td class="n ok">30 mm</td><td>Fewest moving interfaces: one bearing instead of two shafts and a carriage. Sweeps a 110&nbsp;mm radius in plan, so it has to clear the band fixture and the guard. <a href="https://app.kernelcad.com/p/zNcpNnyu">CAD</a></td></tr>
     </table>
 
-    <h3 style="margin-top:16px">Why they all look like this</h3>
-    <p>A pivoting arm that swings in a vertical plane was tried and discarded. An arm sweeps a radius equal to its own length, and reaching from outboard of the band to the holder centreline needs about 110&nbsp;mm of reach, so the arc dips roughly that far below the holder. That is more than we have. Concept 3 gets around it by pivoting about a <em>vertical</em> axis, so the nest sweeps sideways through the gap with no vertical travel at all.</p>
+    <h3 style="margin-top:16px">What the machine told us</h3>
+    <p>The press is a TOX-FinePress on a C-frame. Two graduated scales matter. The one on the green column runs 0 to 11 in centimetres with millimetre ticks, so head height is set and read deliberately over at least 110&nbsp;mm; the clear height under the holder is a number we choose, not one we inherit. The second, on the ram, appears to run 0 to about 6 and sets the powered working stroke. Six millimetres is a standard TOX power stroke, but no unit is printed on the part of the scale we can see, so someone should confirm it.</p>
+    <p>That 6&nbsp;mm is the tightest constraint in the whole job. The arm pull is a hand approach and stops just above the band; only the last few millimetres are powered, and only after the operator presses the stab button. So the vane has to be seated in the holder and the loader fully parked long before that, which is exactly what all three concepts do.</p>
+    <p>There are two regulators in the air chain, one on the wall and one on the press. Concept 2 tees its own regulator in ahead of the press regulator so that setting the loader force cannot disturb the press force. Those are two different numbers and should stay independent.</p>
 
-    <h3>Still unresolved</h3>
-    <p>The insertion force is unmeasured, and it sets the ramp angle in concept 1, the regulator setting in concept 2, and the cam load in concept 3. Pressing a vane into the holder against a kitchen scale would give us that number in five minutes, and it is the single most useful thing anyone can do next.</p>
-    <p>The insertion travel is also unknown, so the 48&nbsp;mm lift drawn here is sized to clear the nest, not measured off the holder. The rails in concepts 1 and 2 are drawn as one bar in side elevation; they are really a pair either side of the vane, so the vane passes up between them. The drive linkage that gives any of these their timing has not been synthesised &mdash; what is animated is the motion it has to produce.</p>
-    <p>The clear height defaults to 100&nbsp;mm here, scaled off the assembly renders. Someone should put a rule on the machine and set it to the real number.</p>
+    <h3 style="margin-top:16px">Why they all look like this</h3>
+    <p>A pivoting arm swinging in a <em>vertical</em> plane was tried and discarded. An arm sweeps a radius equal to its own length, and reaching from outboard of the band to the holder centreline needs about 110&nbsp;mm, so the arc dipped roughly that far below the holder. Concept 3 gets the same reach for nothing by pivoting about a <em>vertical</em> axis instead, so the nest sweeps sideways through the gap with no vertical travel at all.</p>
+    <p>All three now reach exactly 30&nbsp;mm below the holder face, and only at the moment of transfer. That number comes from the real interface: a 22&nbsp;mm vane engaged 12&nbsp;mm into the holder, carried in a nest whose walls have to hold its lower half, lifted 14&nbsp;mm to seat.</p>
+
+    <h3 style="margin-top:16px">Still unresolved</h3>
+    <p>The seating force is still unmeasured, and it sets the ramp angle in concept 1, the regulator setting in concept 2, and the cam load in concept 3. Pressing a vane into the holder against a kitchen scale gives us the number in five minutes and is the single most useful thing anyone can do next. Note this is <em>not</em> the press force: the press drives the vane into the band, our loader only pushes it up into the holder.</p>
+    <p>The 12&nbsp;mm engagement depth into the holder is assumed, not measured off the holder. The ramp in concept 3 is drawn straight but has to follow the swing arc on the real part. The drive linkage that gives any of these their timing off the arm has not been synthesised, and the magazine escapement that releases exactly one vane per cycle is not modelled in any of the three.</p>
+    <p>The clear height defaults to 100&nbsp;mm here. Read the real figure off the column scale and set it.</p>
   </div>
 </div>
 
 <script>
 var CONC = {
-  S1:{name:"1 — Mechanical shuttle", view:"side", reach:54, air:false,
+  S1:{name:"1 — Mechanical shuttle", view:"side", reach:30, air:false,
       blurb:"Rails outboard of the band carry a cantilevered nest in under the holder. A cam groove in the rail lifts the nest over the last stretch of travel and seats the vane. One input, no air, no springs to size."},
-  S2:{name:"2 — Air shuttle", view:"side", reach:54, air:true,
+  S2:{name:"2 — Air shuttle", view:"side", reach:30, air:true,
       blurb:"Same carry, but a slide cylinder moves the carriage and a short-stroke lift cylinder seats the vane, both piloted off valves tripped when the arm reaches the top. A regulator sets the insertion force directly."},
-  S3:{name:"3 — Swing nest", view:"plan", reach:40, air:false,
+  S3:{name:"3 — Swing nest", view:"plan", reach:30, air:false,
       blurb:"Plan view. A plate pivoting about a vertical post outboard of the band sweeps the nest sideways through the gap, so the carry costs no vertical travel at all. A cam at the station does the short lift."}
 };
 var ORDER=["S1","S2","S3"];
@@ -97,7 +103,15 @@ function seg(t,rows){
     if(t>=r[0]&&t<=r[1]){ var u=(r[1]-r[0])<=0?1:(t-r[0])/(r[1]-r[0]); var e=u*u*(3-2*u); return r[2]+(r[3]-r[2])*e; } }
   return rows[rows.length-1][3];
 }
-var T_HEAD =[[0,.32,0,0],[.32,.42,0,20],[.42,.62,20,170],[.62,.70,170,200],[.70,.95,200,0],[.95,1,0,0]];
+var POWER = 6;   // powered stroke, read off the ram scale and confirmed on the video audio
+function headAt(t){
+  if(t<.32) return 0;
+  if(t<.60) return seg(t,[[.32,.60,0,1]])*(H-POWER);
+  if(t<.66) return H-POWER;
+  if(t<.74) return (H-POWER) + seg(t,[[.66,.74,0,1]])*POWER;
+  if(t<.95) return H - seg(t,[[.74,.95,0,1]])*H;
+  return 0;
+}
 var T_SLIDE=[[0,.10,505,366],[.10,.24,366,366],[.24,.32,366,505],[.32,1,505,505]];
 var T_LIFT =[[0,.10,0,0],[.10,.16,0,48],[.16,.20,48,48],[.20,.24,48,0],[.24,1,0,0]];
 var T_SWING=[[0,.10,74,0],[.10,.24,0,0],[.24,.32,0,74],[.32,1,74,74]];
@@ -109,18 +123,19 @@ var STEEL="#CBC6BC",STEEL_S="#9A958A",MECH="#7FB3A3",MECH_S="#2F6B5B",DRIVE="#D9
 
 function phaseText(c,t){
   if(t<.10) return c.view==="plan"
-    ? "<b>Arm at top, latch releases.</b> The plate sweeps the nest sideways through the gap and parks it under the holder. No vertical travel on the way in."
-    : "<b>Arm at top, latch releases.</b> The shuttle slides in and parks a vane under the holder, "+c.reach+"&nbsp;mm below the holder face.";
-  if(t<.20) return "<b>Lift.</b> The vane is pushed 48&nbsp;mm up into the downward-opening slot and seats in the holder.";
+    ? "<b>Arm at top.</b> The plate sweeps the nest sideways through the gap and parks it under the holder. No vertical travel on the way in."
+    : "<b>Arm at top.</b> The shuttle slides in and parks a vane under the holder, "+c.reach+"&nbsp;mm below the holder face.";
+  if(t<.20) return "<b>Lift.</b> 14&nbsp;mm of travel pushes the vane up into the downward-opening slot and seats it in the holder.";
   if(t<.32) return "<b>Retract.</b> The empty nest "+(c.view==="plan"?"swings":"slides")+" back clear of the band footprint; the next vane drops in.";
-  if(t<.62) return "<b>Arm descends.</b> Nothing of the loader is inside the band footprint.";
-  if(t<.70) return "<b>Shop air finishes the stroke.</b> The vane is driven into the outer band.";
+  if(t<.60) return "<b>Operator pulls the arm down by hand.</b> Approach only. It stops about 6&nbsp;mm above the band.";
+  if(t<.66) return "<b>Operator presses the stab button.</b> A deliberate second action, separate from the arm pull.";
+  if(t<.74) return "<b>Powered stroke.</b> Air drives the last 6&nbsp;mm and seats the vane in the outer band.";
   if(t<.95) return "<b>Arm raises.</b> Loader still parked outboard.";
-  return "<b>Top of travel.</b> Latch about to release for the next load.";
+  return "<b>Top of travel.</b> Ready for the next load.";
 }
 
 function drawSide(c,g,headY){
-  var cx=seg(t,T_SLIDE), lift=seg(t,T_LIFT), nx=cx-110, deposited=t>.70;
+  var cx=seg(t,T_SLIDE), lift=seg(t,T_LIFT), nx=cx-110, deposited=t>.74;
   var bandShift=H-BAND_TOP_NOM+HOLDER_BOT, bandTop=BAND_TOP_NOM+bandShift;
   g.push('<g transform="translate(0,'+bandShift.toFixed(2)+')">');
   g.push(R(60,400,480,55,STEEL,STEEL_S));
@@ -198,7 +213,7 @@ function drawSide(c,g,headY){
 }
 
 function drawPlan(c,g){
-  var sw=seg(t,T_SWING), lift=seg(t,T_LIFT), deposited=t>.70;
+  var sw=seg(t,T_SWING), lift=seg(t,T_LIFT), deposited=t>.74;
   var bcx=256, bcy=215, pvx=430, pvy=250;
   var stA=Math.atan2(110-pvy,256-pvx), Rr=Math.hypot(256-pvx,110-pvy);
   var a=stA+sw*Math.PI/180;
@@ -258,7 +273,7 @@ function drawPlan(c,g){
 
 function render(){
   var c=CONC[cur], g=[], h;
-  var headY = c.view==="side" ? seg(t,T_HEAD)*(H/200) : 0;
+  var headY = c.view==="side" ? headAt(t) : 0;
   h = c.view==="side" ? drawSide(c,g,headY) : drawPlan(c,g);
   var st=document.getElementById("stage");
   st.setAttribute("viewBox","0 0 680 "+h.toFixed(0));

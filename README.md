@@ -25,11 +25,35 @@ the band and reach in only while the arm is parked at the top.
 
 ## The three concepts
 
-| | Carry | Lift | Reach below holder |
-|---|---|---|---|
-| **1 — Mechanical shuttle** | Linear rails, link off the arm | Cam groove in the rail | 54 mm |
-| **2 — Air shuttle** | Linear rails, air cylinder | Short-stroke air cylinder | 54 mm |
-| **3 — Swing nest** | Vertical-axis pivot, link off the arm | Cam at the station | 40 mm |
+| | Carry | Lift | Reach | CAD |
+|---|---|---|---|---|
+| **1 — Mechanical shuttle** | Linear rails, link off the arm | Cam groove in the rail | 30 mm | [model](https://app.kernelcad.com/p/KSYYD_fU) |
+| **2 — Air shuttle** | Linear rails, air cylinder | Short-stroke air cylinder | 30 mm | [model](https://app.kernelcad.com/p/qctN34n1) |
+| **3 — Swing nest** | Vertical-axis pivot, link off the arm | Cam at the station | 30 mm | [model](https://app.kernelcad.com/p/zNcpNnyu) |
+
+All three are sized to the real interface: a 22 x 15 x 2.5 mm vane engaged 12 mm
+into the holder, carried in a nest, lifted 14 mm to seat. Each reaches 30 mm
+below the holder face and only at the moment of transfer.
+
+## What the machine is
+
+A TOX-FinePress on a C-frame. Two graduated scales matter:
+
+- **Column scale**, 0 to 11 cm with millimetre ticks. Head height is set and read
+  deliberately over at least 110 mm, so the clear height under the holder is a
+  number we choose, not one we inherit.
+- **Ram scale**, 0 to about 6, setting the powered working stroke. Six
+  millimetres is a standard TOX power stroke, but the units are not printed on
+  the visible part of the scale. Worth confirming.
+
+The cycle is: arm at top, loader seats a vane and parks clear; operator pulls the
+arm down by hand as an approach only, stopping just above the band; operator
+presses the stab button; air drives the last ~6 mm. The arm pull is manual, the
+powered travel is air, and the trigger is a deliberate second action.
+
+There are two regulators in the air chain, one on the wall and one on the press.
+Concept 2 tees its own regulator in ahead of the press regulator so setting the
+loader force cannot disturb the press force. Those are two different numbers.
 
 Concept 1 has the fewest parts and nothing to tune, but the operator feels the
 insertion force through the ramp. Concept 2 puts that force on a regulator dial,
@@ -40,16 +64,18 @@ and the guard.
 
 ## What we still need
 
-- **Insertion force.** Unmeasured. It sets the ramp angle in concept 1, the
+- **Seating force.** Unmeasured. It sets the ramp angle in concept 1, the
   regulator setting in concept 2, and the cam load in concept 3. Pressing a vane
   into the holder against a kitchen scale gives us the number in five minutes.
-  This is the single most useful thing any of us can do next.
-- **Insertion travel.** The 48 mm lift in the animation is sized to clear the
-  nest, not measured off the holder.
-- **Clear height under the holder.** Defaulted to 100 mm, scaled off the
-  assembly renders. Someone should put a rule on the machine.
-- **Drive linkage.** Not synthesised. What is animated is the motion we need to
-  produce, not a solved mechanism.
+  This is the single most useful thing any of us can do next. Note it is *not*
+  the press force: the press drives the vane into the band, our loader only
+  pushes it up into the holder.
+- **Engagement depth.** The 12 mm the vane sits into the holder is assumed, not
+  measured off the holder.
+- **Powered stroke units.** Confirm the ram scale reads millimetres.
+- **Clear height.** Read it off the column scale and set it.
+- **Drive linkage and magazine escapement.** Neither is synthesised. What is
+  animated is the motion we need to produce, not a solved mechanism.
 
 ## Open questions for the team
 
