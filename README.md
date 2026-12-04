@@ -62,6 +62,23 @@ shallowest envelope because pivoting about a vertical axis costs no vertical
 travel at all, but it sweeps a wide plan area that has to clear the band fixture
 and the guard.
 
+## Assembly drawings
+
+Third-angle, A2, millimetres, generated from the CAD models above.
+
+- [Concept 1 — Mechanical shuttle](drawings/EG498_Loader_1_Mechanical_Shuttle.pdf) · 1:2 · 14 parts
+- [Concept 2 — Air shuttle](drawings/EG498_Loader_2_Air_Shuttle.pdf) · 21 parts
+- [Concept 3 — Swing nest](drawings/EG498_Loader_3_Swing_Nest.pdf) · 10 parts
+
+Each sheet carries front, top, left and isometric views with hidden lines dashed,
+overall dimensions, a parts list with materials, and a title block. Concepts 1
+and 3 are ballooned to the parts list; concept 2 is not, because 21 balloons on
+one sheet collide badly enough to be unreadable.
+
+These are concept-level drawings. They show arrangement and envelope, not a
+toleranced, manufacturable definition. Nothing here has been checked for fits,
+fastener sizes or machining feasibility.
+
 ## What we still need
 
 - **Seating force.** Unmeasured. It sets the ramp angle in concept 1, the
