@@ -64,20 +64,28 @@ and the guard.
 
 ## Assembly drawings
 
-Third-angle, A2, millimetres, generated from the CAD models above.
+Third-angle, A1, **1:1**, millimetres, generated from the CAD models above.
+Both PDF (for reading and plotting) and DXF (for opening in CAD).
 
-- [Concept 1 — Mechanical shuttle](drawings/EG498_Loader_1_Mechanical_Shuttle.pdf) · 1:2 · 14 parts
-- [Concept 2 — Air shuttle](drawings/EG498_Loader_2_Air_Shuttle.pdf) · 21 parts
-- [Concept 3 — Swing nest](drawings/EG498_Loader_3_Swing_Nest.pdf) · 10 parts
+| Concept | PDF | DXF | Parts |
+|---|---|---|---|
+| 1 — Mechanical shuttle | [pdf](drawings/EG498_Loader_1_Mechanical_Shuttle.pdf) | [dxf](drawings/EG498_Loader_1_Mechanical_Shuttle.dxf) | 14 |
+| 2 — Air shuttle | [pdf](drawings/EG498_Loader_2_Air_Shuttle.pdf) | [dxf](drawings/EG498_Loader_2_Air_Shuttle.dxf) | 21 |
+| 3 — Swing nest | [pdf](drawings/EG498_Loader_3_Swing_Nest.pdf) | [dxf](drawings/EG498_Loader_3_Swing_Nest.dxf) | 10 |
 
-Each sheet carries front, top, left and isometric views with hidden lines dashed,
-overall dimensions, a parts list with materials, and a title block. Concepts 1
-and 3 are ballooned to the parts list; concept 2 is not, because 21 balloons on
-one sheet collide badly enough to be unreadable.
+Front, top, left and isometric views with hidden lines dashed, overall
+dimensions, a parts list with materials, and a title block. Concepts 1 and 3 are
+ballooned to the parts list; concept 2 is not, because 21 balloons on one sheet
+collide badly enough to be unreadable.
 
-These are concept-level drawings. They show arrangement and envelope, not a
-toleranced, manufacturable definition. Nothing here has been checked for fits,
-fastener sizes or machining feasibility.
+The DXF files are layered: VISIBLE, HIDDEN, TANGENT, DIM, TEXT, BALLOON, FRAME,
+TITLEBLOCK. They open natively in AutoCAD, Inventor, SolidWorks and Fusion. If
+anyone specifically needs .dwg, open the .dxf and save-as from AutoCAD, or run
+the free ODA File Converter. Nothing in our toolchain writes .dwg directly.
+
+These are concept-level drawings: arrangement and envelope, not a toleranced
+manufacturable definition. Nothing has been checked for fits, fastener sizes or
+machining feasibility.
 
 ## What we still need
 
