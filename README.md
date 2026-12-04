@@ -79,13 +79,19 @@ ballooned to the parts list; concept 2 is not, because 21 balloons on one sheet
 collide badly enough to be unreadable.
 
 The DXF files are layered: VISIBLE, HIDDEN, TANGENT, DIM, TEXT, BALLOON, FRAME,
-TITLEBLOCK. They open natively in AutoCAD, Inventor, SolidWorks and Fusion. If
+TITLEBLOCK, with hidden lines on a dashed linetype and units set to millimetres. They open natively in AutoCAD, Inventor, SolidWorks and Fusion. If
 anyone specifically needs .dwg, open the .dxf and save-as from AutoCAD, or run
 the free ODA File Converter. Nothing in our toolchain writes .dwg directly.
 
 These are concept-level drawings: arrangement and envelope, not a toleranced
 manufacturable definition. Nothing has been checked for fits, fastener sizes or
 machining feasibility.
+
+## What is measured and what is assumed
+
+Every number in the models falls into one of those two buckets.
+[ASSUMPTIONS.md](ASSUMPTIONS.md) lists them, with how to close out each
+assumed one. Worth reading before anyone quotes a dimension off a drawing.
 
 ## What we still need
 
